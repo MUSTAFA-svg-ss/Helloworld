@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- CHANGED: new Tic Tac Toe page created and properly structured -->
+<head>
+    <meta charset="UTF-8">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="tic-tac-toe.css">
+</head>
+<body>
+    <header>
+        <ul>
+            <li><a href="index.html">home</a></li>
+            <li><a href="tic-tac-toe.html">tic tac toe</a></li>
+            <li><a href="meraGhar.html">mera</a></li>
+            <li><a href="about.html">about</a></li>
+            <li><a href="contact.html">contact</a></li>
+        </ul>
+    </header>
+    <main>
+        <section class="game-area">
+            <h1>Simple Tic Tac Toe</h1>
+            <div class="board">
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+            </div>
+            <div class="game-info">
+                <p class="status">Player X's turn</p>
+                <button class="reset">Restart</button>
+            </div>
+        </section>
+    </main>
+    <script>
+        const cells = document.querySelectorAll('.cell');
+        const status = document.querySelector('.status');
+        const resetButton = document.querySelector('.reset');
+        let currentPlayer = 'X';
+        const board = Array(9).fill('');
+        const winningLines = [
+            [0,1,2],[3,4,5],[6,7,8],
+            [0,3,6],[1,4,7],[2,5,8],
+            [0,4,8],[2,4,6]
+        ];
+
+        const checkWinner = () => {
+            for (const [a,b,c] of winningLines) {
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    return board[a];
+                }
+            }
+            return board.includes('') ? null : 'draw';
+        };
+
+        const updateStatus = () => {
+            const winner = checkWinner();
+            if (winner === 'draw') {
+                status.textContent = 'It is a draw!';
+            } else if (winner) {
+                status.textContent = `Player ${winner} wins!`;
+            } else {
+                status.textContent = `Player ${currentPlayer}'s turn`;
+            }
+        };
+
+        cells.forEach((cell, index) => {
+            cell.addEventListener('click', () => {
+                if (board[index] || checkWinner()) return;
+                board[index] = currentPlayer;
+                cell.textContent = currentPlayer;
+                currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                updateStatus();
+            });
+        });
+
+        resetButton.addEventListener('click', () => {
+            board.fill('');
+            cells.forEach(cell => cell.textContent = '');
+            currentPlayer = 'X';
+            updateStatus();
+        });
+    </script>
+</body>
+</html>

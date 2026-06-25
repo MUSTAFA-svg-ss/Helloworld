@@ -1,0 +1,54 @@
+/* CHANGED: fixed invalid CSS values and updated theme for consistency */
+body {
+    background-color: #111827;
+    color: #f8fafc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Prevents scrollbars from appearing when the button moves */
+}
+
+/* Make the navigation bar horizontal and clean */
+header ul {
+    list-style-type: none;
+    background-color: #1f2937;
+    padding: 15px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+header ul li,
+header ul li a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 18px;
+    text-transform: capitalize;
+}
+
+header ul li a:hover {
+    color: #ff4d4d;
+}
+
+/* Button settings */
+.my-button {
+    position: fixed; /* Fixed keeps it strictly relative to the screen view */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%); /* Centers it perfectly at the start */
+    
+    background-color: #ff4d4d; /* Bright red */
+    color: red;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.1s ease-out; /* Keeps the jump snappy but smooth */
+    z-index: 1000; /* Ensures it stays on top of other content */
+}
+
+.my-button:hover {
+    background-color: #cc0000; /* Darker red on hover */
+}

@@ -1,0 +1,106 @@
+/* CHANGED: added Tic Tac Toe page styling */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top left, #0f172a, #1e293b);
+    color: #f8fafc;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+header ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 16px;
+}
+
+header li a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+header li a:hover {
+    color: #60a5fa;
+}
+
+main {
+    min-height: 100vh;
+    padding: 120px 24px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-area {
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+    padding: 24px;
+    border-radius: 24px;
+    background: rgba(15, 23, 42, 0.85);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 10px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #475569;
+    border-radius: 16px;
+    font-size: 38px;
+    font-weight: 700;
+    background: #0f172a;
+    color: #f8fafc;
+    cursor: pointer;
+}
+
+.cell:hover {
+    background: #1e293b;
+}
+
+.game-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.status {
+    margin: 0;
+    flex: 1;
+    font-size: 18px;
+}
+
+.reset {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.reset:hover {
+    background: #2563eb;
+}
